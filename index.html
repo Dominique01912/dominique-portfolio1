@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+    <title>My Portfolio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+</head>
+<body>
+    <!-- header section -->
+    <section id="header">
+        <div class="header container">
+            <div class="nav-bar">
+                <div class="brand">
+                    <a href="#hero"><h1 class="brand-mark"><span>DA</span><b>B</b><i>.</i></h1></a>
+                </div>
+                <div class="nav-list">
+                    <!-- Checkbox Hack para sa Mobile Menu (Gagana kahit walang JS) -->
+                    <input type="checkbox" id="menu-toggle">
+                    <label for="menu-toggle" class="hamburger">
+                        <div class="bar"></div>
+                    </label>
+                    <ul>
+                        <li><a href="#hero" data-after="Home" onclick="document.getElementById('menu-toggle').checked = false;">Home</a></li>
+                        <li><a href="#awards" data-after="Awards" onclick="document.getElementById('menu-toggle').checked = false;">Awards</a></li>
+                        <li><a href="#services" data-after="Services" onclick="document.getElementById('menu-toggle').checked = false;">Skills</a></li>
+                        <li><a href="#projects" data-after="Projects" onclick="document.getElementById('menu-toggle').checked = false;">Activities</a></li>
+                        <li><a href="#about" data-after="About" onclick="document.getElementById('menu-toggle').checked = false;">About</a></li>
+                        <li><a href="#contact" data-after="Contact" onclick="document.getElementById('menu-toggle').checked = false;">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- end of header section -->
+    <!-- hero section -->
+    <section id="hero">
+        <div class="hero container">
+            <div class="hero-copy">
+                <h1 class="hero-hello"><span id="typed-greeting"></span><span class="type-cursor" id="cursor-greeting">|</span></h1>
+                <h2 class="hero-firstname"><span id="typed-firstname"></span><span class="type-cursor" id="cursor-firstname"></span></h2>
+                <h2 class="hero-surname"><span id="typed-surname"></span><span class="type-cursor" id="cursor-surname"></span></h2>
+                
+                <p class="hero-tagline"><span id="typed-tagline"></span><span class="type-cursor" id="cursor-tagline"></span></p>
+                <div class="hero-downloads">
+                    <a href="resume.html" class="resume-button" target="_blank" rel="noopener">VIEW RESUME <span>↗</span></a>
+                </div>
+            </div>
+            <div class="hero-portrait" aria-label="Portrait of Dominique Buenafe">
+                <div class="portrait-orbit"></div>
+                <img src="ayks03.png" class="my-image" alt="Dominique Buenafe">
+            </div>
+        </div>
+    </section>
+    <!-- end of hero section -->
+    <!-- awards & certifications section -->
+    <section id="awards">
+        <div class="awards">
+            <div class="awards-head">
+                <p class="awards-eyebrow">ACHIEVEMENTS</p>
+                <h1 class="section-title">Awards <span>&amp;</span> Certifications</h1>
+                <hr class="awards-divider">
+            </div>
+            <div class="awards-grid">
+                <figure class="award-card" data-full="certificates/fortinet-nse1.jpg">
+                    <div class="award-thumb"><img src="certificates/fortinet-nse1.jpg" alt="Fortinet NSE 1 Certified in Cybersecurity certificate" loading="lazy"></div>
+                    <figcaption>
+                        <span class="award-issuer">Fortinet Training Institute</span>
+                        <h2>NSE 1 Certified in Cybersecurity</h2>
+                        <span class="award-date">August 26, 2026</span>
+                    </figcaption>
+                </figure>
+                <figure class="award-card" data-full="certificates/paloalto-security-operations.jpg">
+                    <div class="award-thumb"><img src="certificates/paloalto-security-operations.jpg" alt="Palo Alto Networks Security Operations Fundamentals certificate" loading="lazy"></div>
+                    <figcaption>
+                        <span class="award-issuer">Palo Alto Networks</span>
+                        <h2>Security Operations Fundamentals</h2>
+                        <span class="award-date">September 1, 2026</span>
+                    </figcaption>
+                </figure>
+                <figure class="award-card" data-full="certificates/fortinet-nse2.jpg">
+                    <div class="award-thumb"><img src="certificates/fortinet-nse2.jpg" alt="Fortinet NSE 2 Certified in Cybersecurity certificate" loading="lazy"></div>
+                    <figcaption>
+                        <span class="award-issuer">Fortinet Training Institute</span>
+                        <h2>NSE 2 Certified in Cybersecurity</h2>
+                        <span class="award-date">November 9, 2026</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+    <div class="cert-lightbox" id="cert-lightbox" aria-hidden="true">
+        <button type="button" class="cert-close" aria-label="Close">&times;</button>
+        <img src="" alt="Certificate preview">
+    </div>
+    <script>
+    (function () {
+        var box = document.getElementById('cert-lightbox');
+        var big = box.querySelector('img');
+        function close() { box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); }
+        document.querySelectorAll('.award-card').forEach(function (c) {
+            c.addEventListener('click', function () {
+                big.src = c.getAttribute('data-full');
+                box.classList.add('open');
+                box.setAttribute('aria-hidden', 'false');
+            });
+        });
+        box.addEventListener('click', close);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    })();
+    </script>
+    <!-- end of awards & certifications section -->
+    <!-- services section -->
+    <section id="services">
+        <div class="service container">
+            <div class="service-top">
+                <h1 class="section-title">Sk<span>i</span>lls</h1>
+            </div>
+            <div class="service-bottom">
+                <div class="service-item">
+                    <center><div class="icon"><img src="pngegg (1).png" alt="Javascript" /></div></center>
+                    <h2>Javascript</h2>
+                </div>
+                <div class="service-item">
+                    <center><div class="icon"><img src="pngegg.png" alt="HTML" /></div></center>
+                    <h2>HTML</h2>
+                </div>
+                <div class="service-item">
+                    <center><div class="icon"><img src="pngegg2.png" alt="CSS" /></div></center>
+                    <h2>CSS</h2>
+                </div>
+                <div class="service-item">
+                    <div class="icon"><img src="sasa.png" alt="Video Editing" /></div>
+                    <h2>Video Editing</h2>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- end of services section -->
+    <!-- Project section -->
+    <section id="projects">
+        <div class="projects container">
+            <div class="projects-header">
+                <h1 class="section-title">Activi<span>ties</span></h1>
+                <h1 class="section-title">CS<span>S</span></h1>
+            </div>
+            <div class="all-projects">
+                <div class="project-item">
+                    <div class="project-info">
+                        <h1>Activity 1 & 2</h1>
+                        <p>My First BOOTSTRAP</p>
+                        <a href="activities1/bootstrap-demo/index.html" class="my-button">Check</a>
+                    </div>
+                    <div class="project-img">
+                        <img src="ss2.png" alt="img">
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-info">
+                        <h1>Activity 3</h1>
+                        <p>CSS DESIGN</p>
+                        <a href="activities1/CSS_design_tips/index1.html" class="my-button">Check</a>
+                    </div>
+                    <div class="project-img">
+                        <img src="ss1.png" alt="img">
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-info">
+                        <h1>Activity 4</h1>
+                        <p>CSS SELECTORS</p>
+                        <a href="activities1/css_selectors/index.html" class="my-button">Check</a>
+                    </div>
+                    <div class="project-img">
+                        <img src="ss3.png" alt="img">
+                    </div>
+                </div><br><br><br>
+                <div class="projects-header">
+                    <h1 class="section-title">Javascrip<span>t</span></h1>
+                </div>
+                <div class="project-item">
+                    <div class="project-info">
+                        <h1>Activity 1</h1>
+                        <p>check - age</p>
+                        <a href="activities1/first_js/check-age.html" class="my-button">Check</a>
+                    </div>
+                    <div class="project-img">
+                        <img src="ss4.png" alt="img">
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-info">
+                        <h1>Activity 2</h1>
+                        <p>Javascript Output</p>
+                        <a href="activities/js/javascriptoutput.html" class="my-button">Check</a>
+                    </div>
+                    <div class="project-img">
+                        <img src="ss5.png" alt="img">
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-info">
+                        <h1>Activity 3</h1>
+                        <p>HTML Events</p>
+                        <a href="activities/js/htmlevents.html" class="my-button">Check</a>
+                    </div>
+                    <div class="project-img">
+                        <img src="ss6.png" alt="img">
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-info">
+                        <h1>Activity 4</h1>
+                        <p>Login</p>
+                        <a href="activities/js/login/sam.html" class="my-button">Check</a>
+                    </div>
+                    <div class="project-img">
+                        <img src="ss7.png" alt="img">
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-info">
+                        <h1>Activity 5</h1>
+                        <p>Calculator</p>
+                        <a href="activities/js/calc.html" class="my-button">Check</a>
+                    </div>
+                    <div class="project-img">
+                        <img src="ss8.png" alt="img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- end of project section -->
+    <!-- about section -->
+    <section id="about">
+        <div class="about container">
+            <div class="col-left">
+                <div class="about-img">
+                    <img src="ayks01.jpg" alt="img">
+                </div>
+            </div>
+            <div class="col-right">
+                <h1 class="section-title">About <span>Me</span></h1>
+                <h2>BSIT STUDENT | FUTURE DEVELOPER</h2>
+                <p>
+                    Hello! My name is <strong>Dominique Buenafe</strong>. I am a dedicated Information Technology student, driven by a deep fascination with how technology shapes our world.
+                </p>
+                <p>
+                    Currently, I am honing my skills in web development and database management. I focus on creating clean, functional, and visually appealing applications that solve real problems and provide a great user experience.
+                </p>
+                <div class="about-details">
+                    <div><strong>LOCATION</strong><em>Poblacion, Dolores, Abra</em></div>
+                    <div><strong>INTEREST</strong><em>Web Dev, AI, Gaming</em></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- end of about section -->
+    <!-- contact section -->
+    <section id="contact">
+        <div class="contact container">
+            <div><h1 class="section-title">Contact <span>info</span></h1></div>
+            <div class="contact-items">
+                <div class="contact-item">
+                    <div class="icon"><img src="https://img.icons8.com/bubbles/50/null/apple-phone.png" alt="Phone" /></div>
+                    <div class="contact-info">
+                        <h1>Phone</h1>
+                        <h2><a href="tel:09751593733">09751593733</a></h2>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon"><img src="https://img.icons8.com/bubbles/50/null/apple-mail.png" alt="Email" /></div>
+                    <div class="contact-info">
+                        <h1>Email</h1>
+                        <h2>buenafedominique@gmail.com</h2>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon"><img src="https://img.icons8.com/bubbles/50/null/order-delivered.png" alt="Address" /></div>
+                    <div class="contact-info">
+                        <h1>Address</h1>
+                        <h2>POBLACION, DOLORES, ABRA</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- end of contact section -->
+    <!-- footer section -->
+    <section id="footer">
+        <div class="footer container">
+            <div class="brand"><h1><span>D</span>ominique <span>B</span>uenafe</h1></div>
+            <h2>nafnik</h2>
+            <div class="social-icon" aria-label="Social media links">
+                <div class="social-item"><a href="https://www.facebook.com/dominique.buenafe.01" target="_blank" rel="noopener" aria-label="Facebook" data-name="Facebook"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg" alt="Facebook" /></a></div>
+                <div class="social-item"><a href="https://www.instagram.com/naffee_nik/" target="_blank" rel="noopener" aria-label="Instagram" data-name="Instagram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/instagram.svg" alt="Instagram" /></a></div>
+                <div class="social-item"><a href="https://github.com/Dominique01912" target="_blank" rel="noopener" aria-label="GitHub" data-name="GitHub"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/github.svg" alt="GitHub" /></a></div>
+                <div class="social-item"><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" data-name="LinkedIn"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/linkedin.svg" alt="LinkedIn" /></a></div>
+            </div>
+        </div>
+    </section>
+    <!-- end of footer section -->
+
+    <script src="script.js"></script>
+</body>
+</html>
